@@ -325,14 +325,14 @@ EditorThemeManager::ThemeConfiguration EditorThemeManager::_create_theme_config(
 
 			// Please use alphabetical order if you're adding a new color preset here.
 			if (config.preset == "Black (OLED)") {
-				preset_accent_color = Color(0.45, 0.75, 1.0);
+				preset_accent_color = Color(0.576, 0.200, 0.918);
 				preset_base_color = Color(0, 0, 0);
 				// The contrast rate value is irrelevant on a fully black theme.
 				preset_contrast = 0.0;
 				preset_draw_extra_borders = true;
 			} else if (config.preset == "Breeze Dark") {
-				preset_accent_color = Color(0.239, 0.682, 0.914);
-				preset_base_color = Color(0.1255, 0.1373, 0.149);
+				preset_accent_color = Color(0.576, 0.200, 0.918);
+				preset_base_color = Color(0.086, 0.067, 0.125); // Nexus: base violeta escura
 			} else if (config.preset == "Classic 2") {
 				preset_accent_color = Color(0.53, 0.67, 0.89);
 				preset_base_color = Color(0.24, 0.23, 0.27);

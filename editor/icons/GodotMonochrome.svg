@@ -8,6 +8,6 @@
     </linearGradient>
   </defs>
   <path d="M256 24 L452 132 V380 L256 488 L60 380 V132 Z" fill="url(#g)"/>
-  <path d="M256 24 L452 132 V380 L256 488 L60 380 V132 Z" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="10"/>
+  <path d="M256 24 L452 132 V380 L256 488 L60 380 V132 Z" fill="none" stroke="#ece7fb" stroke-opacity="0.35" stroke-width="10"/>
   <path d="M166 356 V156 L256 268 L346 156 V356" fill="none" stroke="url(#e)" stroke-width="42" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
