@@ -118,10 +118,10 @@ void ProjectManager::_notification(int p_what) {
 
 		case NOTIFICATION_TRANSLATION_CHANGED: {
 			// TRANSLATORS: This refers to the application where users manage their Godot projects.
-			SceneTree::get_singleton()->get_root()->set_title(GODOT_VERSION_NAME + String(" - ") + TTR("Project Manager", "Application"));
+			SceneTree::get_singleton()->get_root()->set_title(GODOT_VERSION_NAME + String(" - ") + TTR("Gerenciador de Projetos", "Application"));
 
-			const String line1 = TTR("You don't have any projects yet.");
-			const String line2 = TTR("Get started by creating a new one,\nimporting one that exists, or by downloading a project template from the Asset Store!");
+			const String line1 = TTR("Você não tem nenhum projeto ainda.");
+			const String line2 = TTR("Comece criando um novo projeto,\nimportando um que já existe, ou baixando um template na Asset Store!");
 			empty_list_message->set_text(vformat("[center][b]%s[/b] %s[/center]", line1, line2));
 
 			_titlebar_resized();
@@ -533,10 +533,10 @@ void ProjectManager::_update_list_placeholder() {
 
 	const int network_mode = EDITOR_GET("network/connection/network_mode");
 	if (network_mode == EditorSettings::NETWORK_OFFLINE) {
-		empty_list_open_assetlib->set_text(TTRC("Go Online and Open Asset Store"));
+		empty_list_open_assetlib->set_text(TTRC("Conectar e Abrir Asset Store"));
 		empty_list_online_warning->set_visible(true);
 	} else {
-		empty_list_open_assetlib->set_text(TTRC("Open Asset Store"));
+		empty_list_open_assetlib->set_text(TTRC("Abrir Asset Store"));
 		empty_list_online_warning->set_visible(false);
 	}
 
@@ -1752,22 +1752,41 @@ ProjectManager::ProjectManager() {
 				empty_list_placeholder->add_child(empty_list_actions);
 
 				empty_list_create_project = memnew(Button);
-				empty_list_create_project->set_text(TTRC("Create New Project"));
+				empty_list_create_project->set_text(TTRC("Criar Novo Projeto"));
 				empty_list_create_project->set_theme_type_variation("PanelBackgroundButton");
 				empty_list_actions->add_child(empty_list_create_project);
 				empty_list_create_project->connect(SceneStringName(pressed), callable_mp(this, &ProjectManager::_new_project));
 
 				empty_list_import_project = memnew(Button);
-				empty_list_import_project->set_text(TTRC("Import Existing Project"));
+				empty_list_import_project->set_text(TTRC("Importar Projeto Existente"));
 				empty_list_import_project->set_theme_type_variation("PanelBackgroundButton");
 				empty_list_actions->add_child(empty_list_import_project);
 				empty_list_import_project->connect(SceneStringName(pressed), callable_mp(this, &ProjectManager::_import_project));
 
 				empty_list_open_assetlib = memnew(Button);
-				empty_list_open_assetlib->set_text(TTRC("Open Asset Store"));
+				empty_list_open_assetlib->set_text(TTRC("Abrir Asset Store"));
 				empty_list_open_assetlib->set_theme_type_variation("PanelBackgroundButton");
 				empty_list_actions->add_child(empty_list_open_assetlib);
 				empty_list_open_assetlib->connect(SceneStringName(pressed), callable_mp(this, &ProjectManager::_open_asset_library_confirmed));
+
+				// NEXUS: cards de atalho do estado vazio.
+				FlowContainer *empty_list_cards = memnew(FlowContainer);
+				empty_list_cards->set_alignment(FlowContainer::ALIGNMENT_CENTER);
+				empty_list_placeholder->add_child(empty_list_cards);
+
+				const char *nexus_card_textos[3] = {
+					"Templates\nComece com um template pronto",
+					"Asset Store\nBaixe recursos gratuitos",
+					"Tutoriais\nAprenda com guias rápidos"
+				};
+				for (int nexus_i = 0; nexus_i < 3; nexus_i++) {
+					Button *nexus_card = memnew(Button);
+					nexus_card->set_text(String(nexus_card_textos[nexus_i]));
+					nexus_card->set_theme_type_variation("PanelBackgroundButton");
+					nexus_card->set_custom_minimum_size(Size2(160, 64) * EDSCALE);
+					empty_list_cards->add_child(nexus_card);
+					nexus_card->connect(SceneStringName(pressed), callable_mp(this, &ProjectManager::_open_asset_library_confirmed));
+				}
 
 				empty_list_online_warning = memnew(Label);
 				empty_list_online_warning->set_focus_mode(FOCUS_ACCESSIBILITY);
@@ -1775,7 +1794,7 @@ ProjectManager::ProjectManager() {
 				empty_list_online_warning->set_custom_minimum_size(Size2(220, 0) * EDSCALE);
 				empty_list_online_warning->set_autowrap_mode(TextServer::AUTOWRAP_WORD);
 				empty_list_online_warning->set_h_size_flags(Control::SIZE_EXPAND_FILL);
-				empty_list_online_warning->set_text(TTRC("Note: The Asset Store requires an online connection and involves sending data over the internet."));
+				empty_list_online_warning->set_text(TTRC("Obs.: a Asset Store precisa de conexão com a internet e envia dados pela rede."));
 				empty_list_placeholder->add_child(empty_list_online_warning);
 			}
 
